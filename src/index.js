@@ -79,7 +79,7 @@ client.on('messageCreate', async (message) => {
             .setDescription("These are all the forms of payments we currently accept.")
             .setColor("Red")
             .addFields(
-                { name: 'PayPal as friends and family', value: 'teodororamirezgarcia1991@gmail.com' },
+                { name: 'PayPal', value: 'teodororamirezgarcia1991@gmail.com' },
             );
 
         return message.channel.send({ embeds: [embed] });
@@ -235,3 +235,4 @@ Horn :`);
 });
 
 client.login(token);
+
