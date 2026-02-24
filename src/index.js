@@ -13,6 +13,9 @@ const client = new Client({
     ]
 });
 
+// =========================
+// 🔵 STATUS ROTATION
+// =========================
 let status = [
     {
         name: 'Made By Cascada',
@@ -29,12 +32,19 @@ client.on('ready', (c) => {
     }, 10000);
 });
 
+// =========================
+// 🟢 MESSAGE CREATE (Prefix + Filter)
+// =========================
 client.on('messageCreate', async (message) => {
     if (message.author.bot) return;
 
+    const prefix = "%";
+
+    // =========================
+    // 🔴 BANNED WORD FILTER
+    // =========================
     const bannedWords = ['nigga', 'nigger', 'faggot', 'paki'];
 
-    // Normalize message (removes spaces, symbols, punctuation)
     const normalized = message.content
         .toLowerCase()
         .replace(/[^a-z]/g, '');
@@ -50,17 +60,99 @@ client.on('messageCreate', async (message) => {
             console.log("Couldn't delete message:", err);
         }
 
-        await message.channel.send(
+        return message.channel.send(
             `${message.author}, don't use racist or offensive language.`
         );
     }
+
+    // =========================
+    // 🟢 PREFIX COMMANDS
+    // =========================
+    if (!message.content.startsWith(prefix)) return;
+
+    const args = message.content.slice(prefix.length).trim().split(/ +/);
+    const command = args.shift().toLowerCase();
+
+    if (command === "payme") {
+        const embed = new EmbedBuilder()
+            .setTitle("Payment Methods")
+            .setDescription("These are all the forms of payments we currently accept.")
+            .setColor("Red")
+            .addFields(
+                { name: 'PayPal as friends and family', value: 'teodororamirezgarcia1991@gmail.com' },
+            );
+
+        return message.channel.send({ embeds: [embed] });
+    }
+
+    if (command === "basic") {
+        return message.channel.send(`**Basic Form**
+
+Vehicle :
+Primary color :
+Secondary color :
+Paint texture :
+Pearlescent :
+Livery :
+Wheel type :
+Wheels color :
+Headlight color :
+Under glow :
+Tire smoke color :
+Window tint :
+Plate :
+Horn :`);
+    }
+
+    if (command === "custom") {
+        return message.channel.send(`**Custom Form**
+
+Vehicle :
+Primary color :
+Secondary color :
+Trim color ( interior ) :
+Accent color :
+Paint texture :
+Pearlescent :
+Livery :
+Wheel type :
+Wheels color :
+Headlight color :
+Under glow :
+Tire smoke color :
+Window tint :
+Plate :
+Horn :`);
+    }
+
+    if (command === "mtu") {
+        return message.channel.send(`**Mtu Form**
+
+Vehicle :
+Primary color : No Rgb or hex
+Secondary color : No Rgb or hex
+Trim color ( interior ) :
+Accent color :
+Pearlescent :
+Livery :
+Wheel type :
+Wheels color :
+Headlight color : Stock
+Under glow :
+Tire smoke color :
+Window tint :
+Plate :
+Horn :`);
+    }
 });
 
+// =========================
+// 🔵 SLASH COMMANDS
+// =========================
 client.on('interactionCreate', async (interaction) => {
     if (!interaction.isChatInputCommand()) return;
 
     try {
-
         if (interaction.commandName === 'payme') {
             const embed = new EmbedBuilder()
                 .setTitle("Payment Methods")
